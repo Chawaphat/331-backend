@@ -1,12 +1,27 @@
 package se331.lab.entity;
 
-import lombok.Builder;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
 
 @Data
 @Builder
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "organizer")
 public class Organizer {
-    String name;
-    Long id;
-    String address;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;        // PK auto-increment
+
+    @Column(nullable = false)
+    private String name;
+
+    private String address;
+
+    @ElementCollection
+    List<String> images;
 }

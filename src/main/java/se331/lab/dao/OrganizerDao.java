@@ -1,12 +1,12 @@
 package se331.lab.dao;
 
+import org.springframework.data.domain.Page;
 import se331.lab.entity.Organizer;
-
-import java.util.List;
 
 public interface OrganizerDao {
     Integer getOrgSize();
-    List<Organizer> getOrgs(Integer pageSize, Integer page);
+    Page<Organizer> getOrgs(Integer pageSize, Integer page);
     Organizer getOrg(Long id);
+    Organizer save(Organizer organizer);
 }
 

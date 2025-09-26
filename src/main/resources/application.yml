@@ -5,6 +5,7 @@ spring:
   profiles:
     active:
       - db
+
   datasource:
     url: jdbc:mysql://localhost:3307/selabdb?createDatabaseIfNotExist=true&autoReconnect=true&characterEncoding=UTF-8&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false&useUnicode=true
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -18,3 +19,21 @@ spring:
     hibernate:
       ddl-auto: create
 
+  servlet:
+    multipart:
+      max-file-size: 10MB          # ✅ ขนาดไฟล์เดี่ยวสูงสุด
+      max-request-size: 10MB       # ✅ รวมทั้ง request (ใส่เท่ากันหรือใหญ่กว่า)
+
+server:
+  tomcat:
+    max-http-form-post-size: 10MB  # ✅ กันกรณีฟอร์ม POST ใหญ่แล้วโดนตัด
+    max-swallow-size: -1           # ✅ ไม่จำกัด (บางเวอร์ชันจำกัดค่า swallow)
+
+supabase:
+  storage:
+    endpoint: https://azhbdcpjgsqhvojmfpft.storage.supabase.co/storage/v1/s3
+    endpoint_output: https://azhbdcpjgsqhvojmfpft.storage.supabase.co/storage/v1/object/public
+    bucket: audi
+    region: ap-southeast-1
+    accessKey: e0bd3d91280d63ce60ef9eeadda7f762
+    secretKey: 60d8a5c3d37d6d581451d7dbe569e6fb46afb5f5d8bb3a10dead4f7de788abf6
