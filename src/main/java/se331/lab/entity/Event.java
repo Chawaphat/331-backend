@@ -21,7 +21,12 @@ public class Event {
     String date;
     String time;
     Boolean petAllowed;
-    String organizer;
+
+    @ManyToOne
+    Organizer organizer;
+
+    @ManyToMany(mappedBy = "eventHistory")
+    List<Participant> participants;
 
     @ElementCollection
     List<String> images;
