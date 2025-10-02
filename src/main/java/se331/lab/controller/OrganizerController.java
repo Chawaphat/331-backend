@@ -12,19 +12,39 @@ import se331.lab.entity.Event;
 import se331.lab.entity.Organizer;
 import se331.lab.service.EventService;
 import se331.lab.service.OrganizerService;
+import se331.lab.util.LabMapper;
 
 @Controller
 @RequiredArgsConstructor
 public class OrganizerController {
     final OrganizerService orgService;
-    @GetMapping("organizer")
-    public ResponseEntity<?> getOrgLists(@RequestParam(value = "_limit",required = false)Integer perPage,
-                                           @RequestParam(value = "_page",required = false)Integer page){
-        Page<Organizer> pageOutput = orgService.getOrgs(perPage, page);
-        HttpHeaders responseHeader = new HttpHeaders();
-        responseHeader.set("x-total-count",String.valueOf(pageOutput.getTotalElements()));
-        return new ResponseEntity<>(pageOutput.getContent(),responseHeader,HttpStatus.OK);
+    private final OrganizerService organizerService;
 
+    @GetMapping("/organizers")
+    ResponseEntity<?>  getOrganizers()
+    {
+        return ResponseEntity.ok(LabMapper.INSTANCE.getOrganizerDto(organizerService.getAllOrgs()));
+    }
+
+    @GetMapping("/organizer")
+    public ResponseEntity<?> getOrgLists(
+            @RequestParam(value = "_limit", required = false) Integer perPage,
+            @RequestParam(value = "_page", required = false) Integer page) {
+
+        perPage = (perPage == null) ? 3 : perPage;
+        page    = (page == null) ? 1 : page;
+
+        var pageOutput = organizerService.getOrgs(perPage, page);
+
+        var headers = new HttpHeaders();
+        headers.set("x-total-count", String.valueOf(pageOutput.getTotalElements()));
+
+        // ✅ แปลงเป็น DTO (จะไม่มี ownEvents โผล่)
+        return new ResponseEntity<>(
+                LabMapper.INSTANCE.getOrganizerDto(pageOutput.getContent()),
+                headers,
+                HttpStatus.OK
+        );
     }
 
     @GetMapping("organizer/{id}")

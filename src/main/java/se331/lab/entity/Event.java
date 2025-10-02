@@ -2,6 +2,7 @@ package se331.lab.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -26,8 +27,10 @@ public class Event {
     Organizer organizer;
 
     @ManyToMany(mappedBy = "eventHistory")
-    List<Participant> participants;
+    @Builder.Default
+    List<Participant> participants = new ArrayList<>();
 
     @ElementCollection
-    List<String> images;
+    @Builder.Default
+    List<String> images = new ArrayList<>();
 }

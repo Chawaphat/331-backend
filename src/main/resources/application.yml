@@ -17,7 +17,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
     hibernate:
-      ddl-auto: create
+      ddl-auto: create-drop
 
   servlet:
     multipart:
@@ -37,3 +37,11 @@ supabase:
     region: ap-southeast-1
     accessKey: e0bd3d91280d63ce60ef9eeadda7f762
     secretKey: 60d8a5c3d37d6d581451d7dbe569e6fb46afb5f5d8bb3a10dead4f7de788abf6
+
+application:
+  security:
+    jwt:
+      secret-key: b947b895b7de604766606696c00168709555c0196e1c9385bda6df39365141de18b0dfcc4abb824ab96e645591d63097557c3e45ec696a4266b77835e12e95f8
+      expiration: 86400000            # 1 day (ms)
+      refresh-token:
+        expiration: 604800000

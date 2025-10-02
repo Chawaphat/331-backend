@@ -3,6 +3,7 @@ package se331.lab.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -18,5 +19,9 @@ public class Participant {
     String name;
     String telNo;
     @ManyToMany
-    List<Event> eventHistory;
+    @JoinTable(name="participant_event",
+            joinColumns=@JoinColumn(name="participant_id"),
+            inverseJoinColumns=@JoinColumn(name="event_id"))
+    @Builder.Default
+    private List<Event> eventHistory = new ArrayList<>();
 }
