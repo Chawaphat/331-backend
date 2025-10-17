@@ -32,25 +32,34 @@ public class AuthenticationService {
   private final JwtService jwtService;
   private final AuthenticationManager authenticationManager;
 
-  public AuthenticationResponse register(RegisterRequest request) {
-    User user = User.builder()
-            .firstname(request.getFirstname())
-            .lastname(request.getLastname())
-            .email(request.getEmail())
-            .password(passwordEncoder.encode(request.getPassword()))
-            .roles(List.of(Role.ROLE_USER))
-            .build();
-    var savedUser = repository.save(user);
-    var jwtToken = jwtService.generateToken(user);
-    var refreshToken = jwtService.generateRefreshToken(user);
-    saveUserToken(savedUser, jwtToken);
-    return AuthenticationResponse.builder()
-        .accessToken(jwtToken)
-            .refreshToken(refreshToken)
-        .build();
-  }
+    public AuthenticationResponse register(RegisterRequest request) {
+        User user = User.builder()
+                .username(request.getUsername())                 // ✅ ต้องมี
+                .firstname(request.getFirstname())
+                .lastname(request.getLastname())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .enabled(true)
+                .roles(List.of(Role.ROLE_USER))                  // เริ่มต้นเป็น USER
+                .build();
 
-  public AuthenticationResponse authenticate(AuthenticationRequest request) {
+        var savedUser = repository.save(user);
+
+        // สร้าง token จาก "savedUser" จะชัวร์กว่า (เผื่อมี ID/ค่าอื่นถูกเติม)
+        var jwtToken = jwtService.generateToken(savedUser);
+        var refreshToken = jwtService.generateRefreshToken(savedUser);
+
+        saveUserToken(savedUser, jwtToken);
+
+        return AuthenticationResponse.builder()
+                .accessToken(jwtToken)
+                .refreshToken(refreshToken)
+                .user(LabMapper.INSTANCE.getOrganizerAuthDto(user.getOrganizer()))
+                .build();
+    }
+
+
+    public AuthenticationResponse authenticate(AuthenticationRequest request) {
     authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
                     request.getUsername(),
@@ -67,9 +76,11 @@ public class AuthenticationService {
     return AuthenticationResponse.builder()
             .accessToken(jwtToken)
             .refreshToken(refreshToken)
-            .user(LabMapper.INSTANCE.getOrganizerDto(user.getOrganizer()))
+            .user(LabMapper.INSTANCE.getOrganizerAuthDto(user.getOrganizer()))
             .build();
   }
+
+
 
   private void saveUserToken(User user, String jwtToken) {
     Token token = Token.builder()

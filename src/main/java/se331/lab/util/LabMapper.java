@@ -1,10 +1,15 @@
 package se331.lab.util;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
 import se331.lab.entity.*;
+import se331.lab.rest.security.user.Role;
+import se331.lab.rest.security.user.User;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Mapper
 public interface LabMapper {
@@ -20,4 +25,10 @@ public interface LabMapper {
 
     EventItemDTO eventToItem(Event e);
     List<EventItemDTO> eventToItem(List<Event> e);
+
+    @Mapping(target = "roles",source = "user.roles")
+    OrganizerAUTHDTO getOrganizerAuthDto(Organizer organizer);
+
+
+
 }

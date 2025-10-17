@@ -43,10 +43,12 @@ public class SecurityConfiguration {
             .authorizeHttpRequests((authorize) -> {
 
               authorize.requestMatchers("/api/v1/auth/**").permitAll()
-                              .requestMatchers(HttpMethod.GET,"/events").permitAll()
-                                .requestMatchers(HttpMethod.GET,"/organizer").permitAll()
-                              .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()
-                                .anyRequest().authenticated();
+                      .requestMatchers(HttpMethod.GET, "/events", "/events/**").permitAll()
+                      .requestMatchers(HttpMethod.POST, "/api/v1/auth/register").permitAll()
+                      .requestMatchers(HttpMethod.POST, "/events").hasRole("ADMIN")
+                      .requestMatchers(HttpMethod.GET,"/organizer").permitAll()
+                      .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()
+                      .anyRequest().authenticated();
 
 
             })
